@@ -1,0 +1,190 @@
+# Corpus v2 — project configuration (dashboard view)
+# This file is additive. It does not replace the Phase 1 project config.
+
+project:
+  id: trump_gender_2025_2026_v2
+  name_es: "Género, familia y cuerpo en la comunicación oficial"
+  name_en: "Gender, family and the body in official communication"
+  description_es: "Corpus censal de documentos textuales publicados por la Casa Blanca entre 2025-01-20 y 2026-11-30."
+  description_en: "Census corpus of textual documents published by the White House between 2025-01-20 and 2026-11-30."
+  version: "2.0.0"
+  cutoff: "2026-11-30"
+  default_locale: es
+  locales: [es, en]
+  source: "whitehouse.gov sitemaps"
+
+dictionary:
+  path: config/dictionaries/en/genero_familia_v1.yaml
+  version: "1.1.0"
+  dashboard_view: "v2-boundary-lemma-boilerplate"
+
+dashboard_view:
+  # 'order' is a template term from "Executive Order"; it inflates the
+  # nation/order/security theme. We exclude it from the dashboard view only.
+  exclude_terms:
+    nacion_orden_seguridad:
+      - order
+      - american
+      - america
+      - national
+      - nation
+  # Surface forms collapse to a display lemma for the word cloud.
+  lemma_map:
+    women: woman
+    woman: woman
+    men: man
+    man: man
+    girls: girl
+    girl: girl
+    boys: boy
+    boy: boy
+    families: family
+    family: family
+    mothers: mother
+    mother: mother
+    fathers: father
+    father: father
+    daughters: daughter
+    daughter: daughter
+    sons: son
+    son: son
+    children: child
+    child: child
+    sexes: sex
+    sex: sex
+    bodies: body
+    body: body
+    policies: policy
+    policy: policy
+  # Words that describe the page template rather than the message.
+  cloud_stoplist:
+    - executive
+    - order
+    - section
+    - sec
+    - policy
+    - policies
+    - guidance
+    - federal
+    - government
+    - united
+    - states
+    - white
+    - house
+    - president
+    - administration
+    - national
+    - nation
+    - america
+    - american
+    - department
+    - agency
+    - agencies
+    - office
+    - director
+    - secretary
+    - attorney
+    - general
+    - pursuant
+    - subsection
+    - paragraph
+    - hereby
+    - therefore
+
+theme_labels:
+  genero_y_sexo:
+    es: "Género y sexo"
+    en: "Gender and sex"
+  mujer_hombre_ninas_ninos:
+    es: "Mujeres, hombres, niñas y niños"
+    en: "Women, men, girls and boys"
+  familia_y_parentalidad:
+    es: "Familia y parentalidad"
+    en: "Family and parenthood"
+  infancia_y_proteccion:
+    es: "Infancia y protección"
+    en: "Childhood and protection"
+  sexualidad_y_orientacion:
+    es: "Sexualidad y orientación"
+    en: "Sexuality and orientation"
+  identidad_de_genero:
+    es: "Identidad de género"
+    en: "Gender identity"
+  personas_trans:
+    es: "Personas trans"
+    en: "Trans people"
+  cuerpo_y_reproduccion:
+    es: "Cuerpo y reproducción"
+    en: "Body and reproduction"
+  feminismo_e_igualdad:
+    es: "Feminismo e igualdad"
+    en: "Feminism and equality"
+  religion_fe_moralidad:
+    es: "Religión, fe y moralidad"
+    en: "Religion, faith and morality"
+  nacion_orden_seguridad:
+    es: "Nación, orden y seguridad"
+    en: "Nation, order and security"
+  adversarios_politicos:
+    es: "Adversarios políticos"
+    en: "Political opponents"
+  legitimacion:
+    es: "Legitimación"
+    en: "Legitimation"
+
+theme_families:
+  body_gender:
+    es: "Cuerpo, sexo y género"
+    en: "Body, sex and gender"
+    themes:
+      - genero_y_sexo
+      - mujer_hombre_ninas_ninos
+      - cuerpo_y_reproduccion
+      - identidad_de_genero
+      - personas_trans
+      - sexualidad_y_orientacion
+  family_childhood:
+    es: "Familia e infancia"
+    en: "Family and childhood"
+    themes:
+      - familia_y_parentalidad
+      - infancia_y_proteccion
+  politics_legitimation:
+    es: "Política y legitimación"
+    en: "Politics and legitimation"
+    themes:
+      - feminismo_e_igualdad
+      - legitimacion
+      - religion_fe_moralidad
+      - nacion_orden_seguridad
+      - adversarios_politicos
+
+document_type_groups:
+  presidential_action:
+    es: "Acciones presidenciales"
+    en: "Presidential actions"
+    types:
+      - executive_order
+      - proclamation
+      - presidential_memorandum
+      - presidential_action
+  fact_sheet:
+    es: "Fichas informativas"
+    en: "Fact sheets"
+    types: [fact_sheet]
+  release:
+    es: "Comunicados"
+    en: "Releases"
+    types: [release]
+  briefing_or_statement:
+    es: "Briefings y declaraciones"
+    en: "Briefings and statements"
+    types: [briefing_or_statement]
+  remarks:
+    es: "Remarks"
+    en: "Remarks"
+    types: [remarks]
+  other:
+    es: "Otros"
+    en: "Other"
+    types: [research, news, other]

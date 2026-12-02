@@ -1,0 +1,11 @@
+# Minimal, pinned dependencies for the corpus-v2 batch pipeline.
+# They are a subset of the existing project dependencies.
+beautifulsoup4==4.15.0
+langdetect==1.0.9
+loguru==0.8.0
+lxml==6.1.3
+pandas==3.1.1
+pyarrow==26.0.1
+PyYAML==6.0.3
+requests==2.34.2
+typer==0.29.2

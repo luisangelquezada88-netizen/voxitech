@@ -20,6 +20,7 @@ data/interim/*
 data/processed/*
 data/external/*
 !data/samples/
+data/projects/
 outputs/*
 
 # IDE
@@ -35,3 +36,8 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Frontend
+web/node_modules/
+web/dist/
+web/.vite/

@@ -1,6 +1,13 @@
 # VoxiTech Lab AI
 
+[![Tablero en vivo](https://img.shields.io/badge/tablero-en%20vivo-A63A26?style=flat-square)](https://luisangelquezada88-netizen.github.io/voxitech/)
+[![Deploy dashboard](https://github.com/luisangelquezada88-netizen/voxitech/actions/workflows/pages.yml/badge.svg?branch=master)](https://github.com/luisangelquezada88-netizen/voxitech/actions/workflows/pages.yml)
+[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-1F5B58?style=flat-square)](LICENSE)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-191612?style=flat-square)](pyproject.toml)
+
 Laboratorio reproducible de análisis de discurso asistido por IA. Permite analizar discursos públicos desde la extracción de fuentes primarias hasta la sistematización, codificación, análisis cualitativo, visualización y generación de evidencia académica.
+
+**Tablero público:** [luisangelquezada88-netizen.github.io/voxitech](https://luisangelquezada88-netizen.github.io/voxitech/) · **Documentación:** [docs/dashboard](docs/dashboard/README.md)
 
 
 ## Estructura del repositorio
@@ -82,3 +89,21 @@ jupyter notebook notebooks/01_exploratorio_genero_trump.ipynb
 ## Licencia
 
 MIT (por definir). Ver `LICENSE`.
+
+## Tablero (corpus v2)
+
+El directorio `web/` contiene el tablero estático que consume los agregados del
+corpus v2. La documentación de arquitectura, método y esquema está en
+[`docs/dashboard/`](docs/dashboard/README.md).
+
+```bash
+# Exportar datos y construir el sitio
+python -m voxitech.cli.corpus build
+python -m voxitech.cli.corpus export
+cd web
+npm ci
+npm run build
+```
+
+El pipeline v2 es aditivo: no modifica `data/processed`, los notebooks ni las
+salidas de la Fase 1.

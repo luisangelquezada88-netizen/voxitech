@@ -1,0 +1,52 @@
+name: Refresh corpus v2 (manual)
+
+# This workflow is intentionally manual until the corpus and the weekly
+# schedule are approved. To enable a weekly refresh, uncomment:
+# on:
+#   schedule:
+#     - cron: "0 6 * * 1"
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: corpus-v2
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install batch dependencies
+        run: |
+          pip install -r requirements-batch.txt
+          pip install -e . --no-deps
+      - name: Discover
+        run: python -m voxitech.cli.corpus discover
+      - name: Fetch
+        run: python -m voxitech.cli.corpus fetch --rps 1.0
+      - name: Parse
+        run: python -m voxitech.cli.corpus parse
+      - name: Build
+        run: python -m voxitech.cli.corpus build
+      - name: Export
+        run: python -m voxitech.cli.corpus export
+      - name: Commit aggregates if changed
+        run: |
+          git config user.name "voxitech-bot"
+          git config user.email "voxitech-bot@users.noreply.github.com"
+          git add web/public/data
+          if git diff --cached --quiet; then
+            echo "No aggregate changes."
+          else
+            git commit -m "chore(data): refresh corpus v2 aggregates"
+            git push
+          fi

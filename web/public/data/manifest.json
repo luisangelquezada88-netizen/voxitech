@@ -1,0 +1,138 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-02T23:22:31.912027+00:00",
+  "project": "trump_gender_2025_2026_v2",
+  "cutoff": "2026-11-30",
+  "source": "whitehouse.gov sitemaps",
+  "method": {
+    "dictionary": {
+      "path": "config/dictionaries/en/genero_familia_v1.yaml",
+      "version": "1.1.0",
+      "dashboard_view": "v2-boundary-lemma-boilerplate"
+    },
+    "view": {
+      "exclude_terms": {
+        "nacion_orden_seguridad": [
+          "order",
+          "american",
+          "america",
+          "national",
+          "nation"
+        ]
+      },
+      "lemma_map": {
+        "women": "woman",
+        "woman": "woman",
+        "men": "man",
+        "man": "man",
+        "girls": "girl",
+        "girl": "girl",
+        "boys": "boy",
+        "boy": "boy",
+        "families": "family",
+        "family": "family",
+        "mothers": "mother",
+        "mother": "mother",
+        "fathers": "father",
+        "father": "father",
+        "daughters": "daughter",
+        "daughter": "daughter",
+        "sons": "son",
+        "son": "son",
+        "children": "child",
+        "child": "child",
+        "sexes": "sex",
+        "sex": "sex",
+        "bodies": "body",
+        "body": "body",
+        "policies": "policy",
+        "policy": "policy"
+      },
+      "cloud_stoplist": [
+        "executive",
+        "order",
+        "section",
+        "sec",
+        "policy",
+        "policies",
+        "guidance",
+        "federal",
+        "government",
+        "united",
+        "states",
+        "white",
+        "house",
+        "president",
+        "administration",
+        "national",
+        "nation",
+        "america",
+        "american",
+        "department",
+        "agency",
+        "agencies",
+        "office",
+        "director",
+        "secretary",
+        "attorney",
+        "general",
+        "pursuant",
+        "subsection",
+        "paragraph",
+        "hereby",
+        "therefore"
+      ]
+    },
+    "segmentation": "sentence-aware 120-220 words",
+    "cooccurrence": "theme presence in same unit; raw weight and NPMI",
+    "sankey": "document type -> theme mention volume; not temporal direction"
+  },
+  "counts": {
+    "documents_total": 2359,
+    "documents_discovered": 2359,
+    "documents_eligible": 2258,
+    "documents_duplicates": 0,
+    "units": 10231,
+    "words": 1803195,
+    "mentions_rows": 20487,
+    "mentions_total": 29957,
+    "themes": 13,
+    "edges": 78,
+    "terms": 99,
+    "by_status": {
+      "parsed": 2359
+    }
+  },
+  "files": {
+    "corpus.json": {
+      "bytes": 1021700,
+      "sha256": "fadfca3fd78f819a866e8279aaefcef4cd84af794d3990c7ed7b8afd4225f5b4"
+    },
+    "units.json": {
+      "bytes": 133043,
+      "sha256": "c67a251b92c65143e764afc1af1cc9da6c46c22a9ce420107c8a72e3ee3cfb3b"
+    },
+    "graph.json": {
+      "bytes": 9353,
+      "sha256": "2c220c2d3d92dc6da91bb6c53a9a9f491e330d0a19fcd64699791fb3b4858335"
+    },
+    "sankey.json": {
+      "bytes": 6691,
+      "sha256": "07d5e05dea10b0581883df3ac478884338e5d55557526f9943cdc9b395e408b0"
+    },
+    "terms.json": {
+      "bytes": 20735,
+      "sha256": "f2a02f7b735bbdd0a08c5a01a746c08c2c95c69b6ce9dc43685b01e1fa7f5bf7"
+    },
+    "timeline.json": {
+      "bytes": 7845,
+      "sha256": "a0213aca95bb22b492ae87d26a9e7d3d0888bc29e955e6d00ed7abb6e08e3d1b"
+    }
+  },
+  "warnings": [
+    "Frecuencia léxica no equivale a intención, postura o ideología.",
+    "La co-presencia temática no implica relación causal ni dirección.",
+    "El corpus incluye documentos institucionales y legales, no solo discursos orales.",
+    "Los videos sin transcripción no se analizan; se inventarían aparte."
+  ]
+}

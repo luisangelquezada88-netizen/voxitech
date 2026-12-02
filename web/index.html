@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>VoxiTech AI Lab — Género, familia y cuerpo en la comunicación oficial</title>
+    <meta
+      name="description"
+      content="Laboratorio cuantitativo de lenguaje: mapa de temas, vocabulario y flujos de mención en documentos oficiales de la Casa Blanca (2025–2026)."
+    />
+    <meta name="theme-color" content="#f4efe4" />
+    <meta property="og:title" content="VoxiTech AI Lab — Expediente 01" />
+    <meta
+      property="og:description"
+      content="Un mapa trazable del discurso oficial sobre género, familia y cuerpo en más de 2.000 documentos de la Casa Blanca (2025–2026)."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido" data-i18n="skip">Saltar al contenido</a>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="VoxiTech AI Lab">
+        <span class="brand-mark">V</span>
+        <span class="brand-word">VoxiTech <em>AI Lab</em></span>
+      </a>
+      <nav class="site-nav" aria-label="Principal">
+        <a href="#mapa" data-i18n="nav.map">Mapa</a>
+        <a href="#vocabulario" data-i18n="nav.vocab">Vocabulario</a>
+        <a href="#flujos" data-i18n="nav.flows">Flujos</a>
+        <a href="#documentos" data-i18n="nav.docs">Documentos</a>
+        <a href="#metodo" data-i18n="nav.method">Método</a>
+      </nav>
+      <div class="lang-toggle" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="hero" id="top">
+        <div class="hero-meta">
+          <span data-i18n="hero.expedient">Expediente 01</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.corpus">Corpus v2</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.date">Corte 30 nov 2026</span>
+        </div>
+        <h1 data-i18n="hero.title">Género, familia y cuerpo en la comunicación oficial</h1>
+        <p class="hero-deck" data-i18n="hero.deck">
+          Un mapa trazable de cómo se nombran el sexo, la familia y el cuerpo en los documentos
+          publicados por la Casa Blanca. Frecuencia léxica, no intención.
+        </p>
+        <div class="hero-stats" id="hero-stats">
+          <div class="stat"><strong id="stat-docs">—</strong><span data-i18n="hero.stat.docs">documentos</span></div>
+          <div class="stat"><strong id="stat-eligible">—</strong><span data-i18n="hero.stat.eligible">analizables</span></div>
+          <div class="stat"><strong id="stat-words">—</strong><span data-i18n="hero.stat.words">palabras</span></div>
+          <div class="stat"><strong id="stat-mentions">—</strong><span data-i18n="hero.stat.mentions">menciones léxicas</span></div>
+          <div class="stat"><strong id="stat-themes">—</strong><span data-i18n="hero.stat.themes">temas</span></div>
+        </div>
+        <div class="scope-note">
+          <span class="scope-tag" data-i18n="hero.scope.tag">Alcance</span>
+          <p data-i18n="hero.scope.text">
+            Corpus censal de documentos textuales oficiales. Incluye órdenes firmadas, fichas,
+            comunicados, declaraciones y las pocas transcripciones disponibles. Los videos sin
+            transcripción no se analizan.
+          </p>
+        </div>
+      </section>
+
+      <nav class="section-nav" aria-label="Secciones">
+        <a href="#mapa"><span>01</span><span data-i18n="nav.map">Mapa</span></a>
+        <a href="#vocabulario"><span>02</span><span data-i18n="nav.vocab">Vocabulario</span></a>
+        <a href="#flujos"><span>03</span><span data-i18n="nav.flows">Flujos</span></a>
+        <a href="#tipos"><span>04</span><span data-i18n="nav.types">Tipos</span></a>
+        <a href="#tiempo"><span>05</span><span data-i18n="nav.time">Tiempo</span></a>
+        <a href="#documentos"><span>06</span><span data-i18n="nav.docs">Documentos</span></a>
+        <a href="#metodo"><span>07</span><span data-i18n="nav.method">Método</span></a>
+      </nav>
+
+      <section class="section" id="mapa">
+        <div class="section-head">
+          <span class="section-no">01</span>
+          <div>
+            <h2 data-i18n="graph.title">Mapa de temas</h2>
+            <p data-i18n="graph.deck">
+              Dos temas se conectan cuando aparecen en la misma unidad de análisis. El tamaño del
+              nodo indica en cuántas unidades aparece; el grosor, cuántas comparten.
+            </p>
+          </div>
+        </div>
+
+        <div class="graph-layout">
+          <div class="graph-panel">
+            <div class="graph-toolbar">
+              <label class="field search-field">
+                <span data-i18n="graph.search">Buscar tema</span>
+                <input id="graph-search" type="search" autocomplete="off" placeholder="género, familia…" />
+              </label>
+              <div class="field">
+                <span data-i18n="graph.type">Tipo de documento</span>
+                <div class="chip-row" id="type-chips"></div>
+              </div>
+              <label class="field range-field">
+                <span data-i18n="graph.threshold">Umbral de co-ocurrencia</span>
+                <span class="range-wrap">
+                  <input id="threshold" type="range" min="1" max="400" step="1" value="50" />
+                  <output id="threshold-value">50</output>
+                </span>
+              </label>
+              <div class="field">
+                <span data-i18n="graph.metric">Métrica</span>
+                <div class="segmented" id="graph-metric">
+                  <button type="button" data-metric="weight" aria-pressed="true" data-i18n="graph.metric.weight">Conteo</button>
+                  <button type="button" data-metric="npmi" aria-pressed="false" data-i18n="graph.metric.npmi">NPMI</button>
+                </div>
+              </div>
+              <button type="button" class="ghost-button" id="graph-reset" data-i18n="graph.reset">Reiniciar</button>
+            </div>
+
+            <div class="graph-stage">
+              <svg id="graph" role="img" aria-label="Mapa de temas" tabindex="0"></svg>
+              <div class="tooltip" id="graph-tooltip" role="status" aria-live="polite"></div>
+            </div>
+
+            <div class="legend" id="graph-legend" aria-label="Familias de temas"></div>
+            <p class="note" data-i18n="graph.note">
+              Una arista indica co-presencia en la misma unidad; no implica relación causal,
+              dirección ni intención. Las posiciones son fijas para comparar filtros.
+            </p>
+          </div>
+
+          <aside class="inspector" id="inspector" aria-live="polite">
+            <p class="inspector-empty" data-i18n="graph.inspector.empty">
+              Selecciona un tema para ver su definición operativa, sus términos y sus documentos.
+            </p>
+          </aside>
+        </div>
+
+        <details class="table-details">
+          <summary data-i18n="graph.table">Ver tabla de nodos y aristas</summary>
+          <div id="graph-table" class="table-wrap"></div>
+        </details>
+      </section>
+
+      <section class="section" id="vocabulario">
+        <div class="section-head">
+          <span class="section-no">02</span>
+          <div>
+            <h2 data-i18n="cloud.title">Vocabulario</h2>
+            <p data-i18n="cloud.deck">
+              Tamaño proporcional a la frecuencia de los términos del diccionario, no a su
+              importancia analítica. El ranking es la lectura precisa; la nube, la lectura rápida.
+            </p>
+          </div>
+        </div>
+
+        <div class="cloud-layout">
+          <div class="cloud-panel">
+            <div class="panel-head">
+              <div class="segmented" id="cloud-view">
+                <button type="button" data-view="cloud" aria-pressed="true" data-i18n="cloud.view.cloud">Nube</button>
+                <button type="button" data-view="rank" aria-pressed="false" data-i18n="cloud.view.rank">Ranking</button>
+              </div>
+              <p class="filter-status" id="cloud-filter"></p>
+            </div>
+            <svg id="cloud" role="img" aria-label="Nube de palabras" tabindex="0"></svg>
+            <ol id="term-rank" class="term-rank" hidden></ol>
+            <p class="note" data-i18n="cloud.note">
+              Se excluyen fórmulas de plantilla y se agrupan variantes superficiales (woman/women).
+              El conteo exacto está en el ranking y en la tabla descargable.
+            </p>
+          </div>
+          <aside class="term-aside">
+            <h3 data-i18n="cloud.top">Términos principales</h3>
+            <ol id="top-terms"></ol>
+          </aside>
+        </div>
+      </section>
+
+      <section class="section" id="flujos">
+        <div class="section-head">
+          <span class="section-no">03</span>
+          <div>
+            <h2 data-i18n="sankey.title">Flujos de mención</h2>
+            <p data-i18n="sankey.deck">
+              Volumen de menciones desde el tipo de documento hacia cada tema. La dirección es
+              jerárquica y descriptiva: no es una secuencia temporal ni una relación causal.
+            </p>
+          </div>
+        </div>
+
+        <div class="sankey-controls">
+          <label class="field">
+            <span data-i18n="sankey.topn">Temas visibles</span>
+            <select id="sankey-top">
+              <option value="8" selected>Top 8</option>
+              <option value="13" data-i18n="sankey.all">Todos</option>
+            </select>
+          </label>
+          <button type="button" class="ghost-button" id="sankey-table-toggle" data-i18n="sankey.table">
+            Ver tabla
+          </button>
+        </div>
+        <div class="sankey-stage">
+          <svg id="sankey" role="img" aria-label="Flujos de mención" tabindex="0"></svg>
+          <div class="tooltip" id="sankey-tooltip" role="status" aria-live="polite"></div>
+        </div>
+        <div id="sankey-table" class="table-wrap" hidden></div>
+        <p class="note" data-i18n="sankey.note">
+          El ancho representa la suma de frecuencias de los términos del tema en ese tipo de
+          documento. Un tema puede recibir menciones de varios tipos; los totales no son personas
+          ni documentos únicos.
+        </p>
+      </section>
+
+      <section class="section" id="tipos">
+        <div class="section-head">
+          <span class="section-no">04</span>
+          <div>
+            <h2 data-i18n="heatmap.title">Tipo de documento × tema</h2>
+            <p data-i18n="heatmap.deck">
+              Densidad de menciones por 1.000 palabras. Permite comparar documentos de distinta
+              extensión sin confundir volumen con énfasis.
+            </p>
+          </div>
+        </div>
+        <div class="heatmap-wrap">
+          <div id="heatmap" class="heatmap" role="img" aria-label="Tipo de documento por tema"></div>
+        </div>
+        <p class="note" data-i18n="heatmap.note">
+          Las celdas vacías indican cero menciones registradas, no ausencia de discurso. Los temas
+          no son mutuamente excluyentes.
+        </p>
+      </section>
+
+      <section class="section" id="tiempo">
+        <div class="section-head">
+          <span class="section-no">05</span>
+          <div>
+            <h2 data-i18n="time.title">Tiempo</h2>
+            <p data-i18n="time.deck">
+              Documentos analizables por mes. No se dibuja una línea de tendencia: la publicación
+              oficial es irregular y no mide la opinión pública.
+            </p>
+          </div>
+        </div>
+        <div class="timeline-stage">
+          <svg id="timeline" role="img" aria-label="Documentos por mes" tabindex="0"></svg>
+        </div>
+        <p class="timeline-legend">
+          <span><i class="swatch total"></i><span data-i18n="time.legend.total">Documentos totales</span></span>
+          <span><i class="swatch eligible"></i><span data-i18n="time.legend.eligible">Analizables</span></span>
+        </p>
+      </section>
+
+      <section class="section" id="documentos">
+        <div class="section-head">
+          <span class="section-no">06</span>
+          <div>
+            <h2 data-i18n="docs.title">Documentos</h2>
+            <p data-i18n="docs.deck">
+              Índice de trazabilidad. Cada fila enlaza a la fuente original. No se reproduce el
+              texto completo en este sitio.
+            </p>
+          </div>
+        </div>
+        <div class="doc-controls">
+          <label class="field search-field">
+            <span data-i18n="docs.search">Buscar por título u orador</span>
+            <input id="doc-search" type="search" autocomplete="off" placeholder="orden, familia, Trump…" />
+          </label>
+          <p class="result-count" id="doc-count"></p>
+        </div>
+        <div id="doc-list" class="doc-list"></div>
+        <button type="button" class="ghost-button" id="doc-more" data-i18n="docs.more">Cargar más</button>
+      </section>
+
+      <section class="section method" id="metodo">
+        <div class="section-head">
+          <span class="section-no">07</span>
+          <div>
+            <h2 data-i18n="method.title">Método y límites</h2>
+            <p data-i18n="method.deck">
+              Todo número de esta página es reproducible desde los archivos de datos y el manifiesto
+              de versión. Lo que sigue es la letra pequeña, escrita en grande.
+            </p>
+          </div>
+        </div>
+
+        <div class="method-grid">
+          <article>
+            <h3 data-i18n="method.corpus.title">Corpus</h3>
+            <p id="method-corpus"></p>
+          </article>
+          <article>
+            <h3 data-i18n="method.seg.title">Unidad de análisis</h3>
+            <p data-i18n="method.seg.text">
+              Unidades de 120–220 palabras construidas por oraciones completas; nunca se corta una
+              oración salvo que supere el máximo. Cada unidad conserva documento, fecha, tipo y
+              orador.
+            </p>
+          </article>
+          <article>
+            <h3 data-i18n="method.dict.title">Diccionario y vista depurada</h3>
+            <p data-i18n="method.dict.text">
+              Diccionario v1.1.0 con 13 temas. La vista del tablero aplica límites de palabra,
+              excluye «order» como fórmula de «Executive Order», agrupa variantes superficiales y
+              retira vocabulario de plantilla. Los conteos originales se conservan en el manifiesto.
+            </p>
+          </article>
+          <article>
+            <h3 data-i18n="method.co.title">Co-ocurrencia y Sankey</h3>
+            <p data-i18n="method.co.text">
+              Una arista cuenta unidades donde ambos temas están presentes. NPMI normaliza por la
+              frecuencia de cada tema. El Sankey muestra volumen tipo de documento → tema; no es
+              una dirección temporal.
+            </p>
+          </article>
+          <article>
+            <h3 data-i18n="method.limits.title">Límites</h3>
+            <p data-i18n="method.limits.text">
+              La frecuencia léxica no mide intención, postura ni ideología. La muestra es un censo
+              de documentos textuales oficiales, no de toda la comunicación política. Los videos sin
+              transcripción quedan fuera. La extracción automática puede contener errores de
+              parsing; se marcan y se pueden auditar.
+            </p>
+          </article>
+          <article>
+            <h3 data-i18n="method.reuse.title">Datos y atribución</h3>
+            <p data-i18n="method.reuse.text">
+              Código MIT. Textos y marcas pertenecen a sus fuentes. Este sitio publica agregados,
+              metadatos y enlaces; no sustituye la lectura de los originales.
+            </p>
+            <div class="method-links">
+              <a href="#" data-download="manifest.json" data-i18n="method.manifest">Manifiesto</a>
+              <a href="#" data-download="corpus.json" data-i18n="method.corpusjson">Corpus (JSON)</a>
+              <a href="https://github.com/luisangelquezada88-netizen/voxitech" rel="noreferrer">GitHub</a>
+            </div>
+          </article>
+        </div>
+        <p class="colophon" id="colophon"></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <span class="brand-mark small">V</span>
+        <span>VoxiTech AI Lab</span>
+      </div>
+      <p data-i18n="footer.line">Laboratorio cuantitativo de lenguaje. Documentación en español; corpus en inglés.</p>
+      <p><span id="footer-version"></span></p>
+    </footer>
+
+    <noscript>
+      <div class="noscript">
+        <p>
+          Este tablero necesita JavaScript para dibujar el grafo, la nube y el Sankey. Los datos
+          agregados están disponibles en <span class="mono">corpus.json</span> y el método en
+          esta misma página.
+        </p>
+      </div>
+    </noscript>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

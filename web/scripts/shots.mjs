@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+const chrome = "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe";
+const browser = await chromium.launch({ executablePath: chrome, headless: true });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });
+page.on("pageerror", (e) => console.log("PAGEERROR", e.message));
+await page.goto("http://localhost:4173/voxitech/", { waitUntil: "networkidle" });
+await page.waitForTimeout(1200);
+await page.locator("#mapa").screenshot({ path: "C:\\Users\\qluis\\AppData\\Local\\Temp\\opencode\\voxi-shots\\mapa.png" });
+await page.locator("#vocabulario").screenshot({ path: "C:\\Users\\qluis\\AppData\\Local\\Temp\\opencode\\voxi-shots\\vocab.png" });
+await page.locator("#flujos").screenshot({ path: "C:\\Users\\qluis\\AppData\\Local\\Temp\\opencode\\voxi-shots\\flujos.png" });
+await page.locator("#tipos").screenshot({ path: "C:\\Users\\qluis\\AppData\\Local\\Temp\\opencode\\voxi-shots\\tipos.png" });
+await page.locator("#tiempo").screenshot({ path: "C:\\Users\\qluis\\AppData\\Local\\Temp\\opencode\\voxi-shots\\tiempo.png" });
+await browser.close();
