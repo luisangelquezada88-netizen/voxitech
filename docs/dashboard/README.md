@@ -1,7 +1,9 @@
 # VoxiTech dashboard (corpus v2)
 
-Estado: **MVP local verificado** (build, datos y QA). Pendiente de commit y
-publicación en GitHub Pages con autorización explícita.
+Estado: **publicado** en
+[luisangelquezada88-netizen.github.io/voxitech](https://luisangelquezada88-netizen.github.io/voxitech/)
+(2026-12-02). El corpus v2 y el sitio se actualizan con los comandos de este
+documento.
 
 Este directorio documenta el tablero estático que consume el corpus v2. La Fase 1
 (`data/processed`, `notebooks/`, `outputs/`) permanece intacta: el pipeline v2 es
@@ -93,11 +95,14 @@ python -m voxitech.cli.corpus status
 
 ## Despliegue
 
-- `web` usa base `/voxitech/` en producción (proyecto de GitHub Pages).
-- `.github/workflows/pages.yml` construye y publica `web/dist`.
-- El despliegue requiere autorización explícita del investigador.
-- `.github/workflows/corpus-weekly.yml` está en modo manual; el `schedule`
-  semanal está comentado para no generar commits automáticos sin revisión.
+- URL pública: **https://luisangelquezada88-netizen.github.io/voxitech/**
+- GitHub Pages sirve `web/dist` (base `/voxitech/`) desde el workflow
+  `.github/workflows/pages.yml`.
+- Para actualizar datos: `build` → `export` → commit de `web/public/data` →
+  push a `master`. El workflow reconstruye y publica.
+- El workflow semanal `.github/workflows/corpus-weekly.yml` está en modo manual;
+  el `schedule` está comentado para no generar commits automáticos sin revisión.
+- Verificación posterior al despliegue: `QA_URL=https://... node web/scripts/qa.mjs`.
 
 ## Pruebas
 
